@@ -601,25 +601,28 @@ public class workhorse extends AppCompatActivity {
                 // ==================== SAVE MILESTONES TO STORAGE ====================
                 // Store the parsed milestones with the habit name (ticker symbol)
                 // for later retrieval throughout the app
-                if (!milestones.isEmpty() && tickerSymbol != null && !tickerSymbol.isEmpty()) {
-                    MatrixGoal goal = MatrixStorage.getGoalByHabitName(workhorse.this, tickerSymbol);
-                    if (goal == null) {
-                        goal = new MatrixGoal(tickerSymbol, projectDescription, userTargetDays, System.currentTimeMillis());
-                        MatrixStorage.saveGoal(workhorse.this, goal);
-                    }
-                    List<MatrixMilestone> matrixMilestones = convertToMatrixMilestones(milestones, goal.getGoalId());
-                    MatrixStorage.saveMilestones(workhorse.this, goal.getGoalId(), matrixMilestones);
-                }
+                // ── MatrixEngine: generate structured timeline via Claude ──
+int finalUserTargetDays = userTargetDays;
+new com.example.iaso.matrix.MatrixEngine().generateTimeline(
+    workhorse.this,
+    projectDescription,
+    dailyMinutesInvestment,
+    finalUserTargetDays,
+    new com.example.iaso.matrix.MatrixEngine.MatrixEngineCallback() {
+        @Override
+        public void onTimelineGenerated(MatrixGoal goal) {
+            android.util.Log.d("workhorse", "MatrixEngine success: goalId=" + goal.getGoalId()
+                + ", milestones=" + goal.getMilestones().size());
+            // goal is already saved by MatrixEngine — nothing else needed here
+        }
 
-                // Show warning if milestones exceed user's timeline
-                if (timelineWarningContainer != null) {
-                    if (totalMilestoneDays > userTargetDays) {
-                        timelineWarningContainer.setVisibility(View.VISIBLE);
-                    } else {
-                        timelineWarningContainer.setVisibility(View.GONE);
-                    }
-                }
-
+        @Override
+        public void onError(String errorMessage) {
+            android.util.Log.e("workhorse", "MatrixEngine error: " + errorMessage);
+            // Silent fail — old milestone display still works
+        }
+    }
+);
                 // Scroll to top of list
                 if (milestoneList != null) {
                     milestoneList.scrollToPosition(0);
