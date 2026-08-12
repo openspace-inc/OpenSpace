@@ -15,63 +15,41 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Iaso"
         tools:targetApi="31">
+
+        <!-- ── openspace_workflow ── -->
         <activity
-            android:name=".workhorse"
+            android:name=".openspace_workflow.ProjectBuilder.workhorse"
             android:windowSoftInputMode="adjustResize"
             android:exported="false" />
         <activity
-            android:name=".Analytics"
+            android:name=".openspace_workflow.PersonalPage.Analytics"
             android:exported="false" />
         <activity
-            android:name=".Introduction.WaitList"
+            android:name=".openspace_workflow.Introduction.WaitList"
             android:exported="false" />
         <activity
-            android:name=".Profile"
+            android:name=".openspace_workflow.Additional.Projects"
             android:exported="false" />
         <activity
-            android:name=".Projects"
+            android:name=".openspace_workflow.ProjectBuilder.AddDynamicHabit"
             android:exported="false" />
         <activity
-            android:name=".AddDynamicHabit"
+            android:name=".openspace_workflow.PersonalPage.PersonalPage"
             android:exported="false" />
         <activity
-            android:name=".PersonalPage.PersonalPage"
+            android:name=".openspace_workflow.Introduction.WelcomeActivity2"
             android:exported="false" />
         <activity
-            android:name=".Introduction.WelcomeActivity2"
+            android:name=".openspace_workflow.Introduction.WelcomeActivity"
             android:exported="false" />
         <activity
-            android:name=".Introduction.WelcomeActivity"
+            android:name=".openspace_workflow.Introduction.WelcomeActivity3"
             android:exported="false" />
         <activity
-            android:name=".ToDoList.FullTaskView"
+            android:name=".openspace_workflow.Home.MainActivity"
             android:exported="false" />
         <activity
-            android:name=".ToDoList.TaskLister"
-            android:exported="false" />
-        <activity
-            android:name=".Home.MainActivity"
-            android:exported="false" />
-        <activity
-            android:name=".Home.Store"
-            android:exported="false" />
-        <activity
-            android:name=".HabitCompletion"
-            android:exported="false" />
-        <activity
-            android:name=".Fitness.Exercise"
-            android:exported="false" />
-        <activity
-            android:name=".Health.Health"
-            android:exported="false" />
-        <activity
-            android:name=".Home.Settings"
-            android:exported="false" />
-        <activity
-            android:name=".Introduction.WelcomeActivity3"
-            android:exported="false" />
-        <activity
-            android:name=".Home.SplashScreen"
+            android:name=".openspace_workflow.Home.SplashScreen"
             android:exported="true"
             android:theme="@style/Theme.Design.NoActionBar">
             <intent-filter>
@@ -80,6 +58,29 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- ── other (legacy / inactive) ── -->
+        <activity
+            android:name=".other.Profile"
+            android:exported="false" />
+        <activity
+            android:name=".other.ToDoList.FullTaskView"
+            android:exported="false" />
+        <activity
+            android:name=".other.ToDoList.TaskLister"
+            android:exported="false" />
+        <activity
+            android:name=".other.Store"
+            android:exported="false" />
+        <activity
+            android:name=".other.Exercise"
+            android:exported="false" />
+        <activity
+            android:name=".other.Health.Health"
+            android:exported="false" />
+        <activity
+            android:name=".other.Settings"
+            android:exported="false" />
 
         <meta-data
             android:name="preloaded_fonts"
